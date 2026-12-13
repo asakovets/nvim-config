@@ -299,14 +299,14 @@ end
 ----------------------------------------------------------------------
 
 local function setupPlugins()
-    setupTelescope ()
+    setupTelescope  ()
     -- setup_treesitter ()
     -- setup_lsp ()
-    setupGitsigns ()
-    setupOil ()
-    setupFlit ()
-    setupLeap ()
-    setupConform ()
+    setupGitsigns   ()
+    setupOil        ()
+    setupFlit       ()
+    setupLeap       ()
+    setupConform    ()
     -- setup_blink_cmp ()
 end
 
