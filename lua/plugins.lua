@@ -171,40 +171,6 @@ local function setup_treesitter ()
             },
         },
     })
-
-    local ts_repeat_move = require ("nvim-treesitter.textobjects.repeatable_move")
-
-    -- Repeat movement with ; and ,
-    -- vim way: ; goes to the direction you were moving.
-    vim.keymap.set ({ "n", "x", "o" }, ";", ts_repeat_move.repeat_last_move)
-    vim.keymap.set ({ "n", "x", "o" }, ",", ts_repeat_move.repeat_last_move_opposite)
-end
-
-local function setup_cmp ()
-    local cmp = require ("cmp")
-    cmp.setup ({
-        sources = {
-            { name = "nvim_lsp" },
-            { name = "path" },
-        },
-
-        completion = {
-            autocomplete = false,
-        },
-
-        mapping = {
-            ["<C-p>"] = cmp.mapping.select_prev_item (),
-            ["<C-n>"] = cmp.mapping.select_next_item (),
-            ["<C-d>"] = cmp.mapping.scroll_docs (-4),
-            ["<C-f>"] = cmp.mapping.scroll_docs (4),
-            -- ["<C-Space>"] = cmp.mapping.complete (),
-            ["<C-e>"] = cmp.mapping.abort (),
-            ["<Tab>"] = cmp.mapping.confirm ({
-                behavior = cmp.ConfirmBehavior.Insert,
-                select = true,
-            }),
-        },
-    })
 end
 
 local function setup_lsp ()
@@ -382,50 +348,6 @@ local function setup_leap ()
     require ("leap").set_default_mappings ()
 end
 
-local function setup_harpoon ()
-    local harpoon = require ("harpoon")
-    harpoon:setup ()
-    -- <leader>h (harpoon)
-    nmap ("<leader>ha", function ()
-        harpoon:list ():add ()
-    end)
-    nmap ("<leader>he", function ()
-        harpoon.ui:toggle_quick_menu (harpoon:list ())
-    end)
-    nmap ("<leader>1", function ()
-        harpoon:list ():select (1)
-    end, "Harpoon 1")
-    nmap ("<leader>2", function ()
-        harpoon:list ():select (2)
-    end, "Harpoon 2")
-    nmap ("<leader>3", function ()
-        harpoon:list ():select (3)
-    end, "Harpoon 3")
-    nmap ("<leader>4", function ()
-        harpoon:list ():select (4)
-    end, "Harpoon 4")
-    nmap ("<leader>5", function ()
-        harpoon:list ():select (5)
-    end, "Harpoon 5")
-    nmap ("<leader>6", function ()
-        harpoon:list ():select (6)
-    end, "Harpoon 6")
-end
-
-local function setup_minisurround ()
-    require ("mini.surround").setup ({
-        mappings = {
-            add = "<leader>sa", -- Add surrounding in Normal and Visual modes
-            delete = "<leader>sd", -- Delete surrounding
-            find = "<leader>sf", -- Find surrounding (to the right)
-            find_left = "<leader>sF", -- Find surrounding (to the left)
-            highlight = "<leader>sh", -- Highlight surrounding
-            replace = "<leader>sr", -- Replace surrounding
-            update_n_lines = "<leader>sn", -- Update `n_lines`
-        },
-    })
-end
-
 local function setup_conform ()
     require ("conform").setup ({
         formatters_by_ft = {
@@ -440,111 +362,6 @@ local function setup_conform ()
             json = { "prettier" },
         },
     })
-end
-
-local function setup_mise ()
-    require ("mise").setup ({})
-end
-
-local function setup_dap ()
-    local util = require ("util")
-
-    local dap = require ("dap")
-    local repl = require ("dap/repl")
-
-    dap.set_log_level ("DEBUG")
-
-    dap.adapters.lldb = {
-        type = "executable",
-        command = util.which ("lldb-dap"),
-        name = "lldb",
-    }
-
-    nmap ("<F5>", function ()
-        require ("dap").continue ()
-    end)
-    nmap ("<F10>", function ()
-        require ("dap").step_over ()
-    end)
-    nmap ("<F11>", function ()
-        require ("dap").step_into ()
-    end)
-    nmap ("<F12>", function ()
-        require ("dap").step_out ()
-    end)
-    nmap ("<Leader>b", function ()
-        require ("dap").toggle_breakpoint ()
-    end)
-    nmap ("<Leader>B", function ()
-        require ("dap").set_breakpoint ()
-    end)
-
-    nmap ("<leader>dd", require ("dap").down)
-    nmap ("<leader>du", require ("dap").up)
-    nmap ("<leader>d-", require ("dap").focus_frame)
-
-    nmap ("<leader>dro", repl.open)
-    nmap ("<leader>drc", repl.close)
-    nmap ("<leader>drt", repl.toggle)
-
-    nmap ("<Leader>dr", function ()
-        require ("dap").repl.open ()
-    end)
-    nmap ("<Leader>dl", function ()
-        require ("dap").run_last ()
-    end)
-    vim.keymap.set ({ "n", "v" }, "<Leader>dh", function ()
-        require ("dap.ui.widgets").hover ()
-    end)
-    vim.keymap.set ({ "n", "v" }, "<Leader>dp", function ()
-        require ("dap.ui.widgets").preview ()
-    end)
-    nmap ("<Leader>df", function ()
-        local widgets = require ("dap.ui.widgets")
-        widgets.centered_float (widgets.frames)
-    end)
-    nmap ("<Leader>ds", function ()
-        local widgets = require ("dap.ui.widgets")
-        widgets.centered_float (widgets.scopes)
-    end)
-end
-
-local function setup_dap_view ()
-    require ("dap-view").setup ({
-        switchbuf = "uselast,useopen",
-        auto_toggle = true,
-        follow_tab = true,
-    })
-end
-
-local function setup_dap_virtual_text ()
-    require ("nvim-dap-virtual-text").setup ()
-end
-
-local function setup_dapui ()
-    require ("dapui").setup ()
-
-    local dap, dapui = require ("dap"), require ("dapui")
-
-    dap.listeners.before.attach.dapui_config = function ()
-        dapui.open ()
-    end
-    dap.listeners.before.launch.dapui_config = function ()
-        dapui.open ()
-    end
-
-    dap.listeners.before.event_terminated.dapui_config = function ()
-        dapui.close ()
-    end
-    dap.listeners.before.event_exited.dapui_config = function ()
-        dapui.close ()
-    end
-
-    dap.listeners.after.event_output.dapui_config = function (_, body)
-        if body.category == "console" then
-            dapui.eval (body.output) -- Sends stdout/stderr to Console
-        end
-    end
 end
 
 local function setup_blink_cmp ()
@@ -585,22 +402,14 @@ end
 
 local function setup_plugins ()
     setup_telescope ()
-    setup_treesitter ()
-    -- setup_cmp ()
-    setup_lsp ()
+    -- setup_treesitter ()
+    -- setup_lsp ()
     setup_gitsigns ()
     setup_oil ()
     setup_flit ()
     setup_leap ()
-    setup_harpoon ()
-    setup_minisurround ()
     setup_conform ()
-    setup_mise ()
-    setup_dap ()
-    setup_dap_view ()
-    setup_dap_virtual_text ()
-    -- setup_dapui ()
-    setup_blink_cmp ()
+    -- setup_blink_cmp ()
 end
 
 setup_plugins ()

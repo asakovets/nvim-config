@@ -70,10 +70,6 @@ vim.opt.rtp:prepend (lazypath)
 require ("lazy").setup ({
 
     spec = {
-        -- {
-        --     'willothy/moveline.nvim',
-        --     build = "make"
-        -- },
         {
             "nvim-telescope/telescope.nvim",
             dependencies = {
@@ -84,47 +80,16 @@ require ("lazy").setup ({
             "nvim-treesitter/nvim-treesitter",
             build = ":TSUpdate",
         },
-        "nvim-treesitter/nvim-treesitter-textobjects",
-        "nvim-treesitter/playground",
-        "mfussenegger/nvim-dap",
-        "igorlfs/nvim-dap-view",
-        "theHamsta/nvim-dap-virtual-text",
-        { "rcarriga/nvim-dap-ui", dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" } },
         "neovim/nvim-lspconfig",
         {
             "lewis6991/gitsigns.nvim",
-            -- dir = "~/plugins/gitsigns.nvim/",
-            -- dev = false,
         },
         "stevearc/oil.nvim",
         "stevearc/conform.nvim",
         "ggandor/leap.nvim",
         "ggandor/flit.nvim",
-        {
-            "hrsh7th/nvim-cmp",
-            dependencies = {
-                "hrsh7th/cmp-buffer",
-                "hrsh7th/cmp-nvim-lsp",
-                "hrsh7th/cmp-path",
-            },
-        },
 
-        {
-            "ThePrimeagen/harpoon",
-            branch = "harpoon2",
-            dependencies = { "nvim-lua/plenary.nvim" },
-        },
-
-        { "echasnovski/mini.ai", config = true },
-        { "echasnovski/mini.pairs", config = false },
-        { "echasnovski/mini.surround" },
-        { "Issafalcon/lsp-overloads.nvim" },
-        "tpope/vim-fugitive",
-        -- "ejrichards/mise.nvim",
-        "rktjmp/lush.nvim",
-        "raphael-proust/vacme",
-        "cideM/yui",
-        { "saghen/blink.cmp", version = "1.*" },
+        -- { "saghen/blink.cmp", version = "1.*" },
     },
 })
 
