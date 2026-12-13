@@ -45,10 +45,12 @@ vim.opt.listchars = {
 
 -- o.autochdir = true
 
-vim.g.isatty = (vim.fn.has ("gui_running") == 0)
+vim.g.gui = (vim.fn.has ("gui_running") == 1)
 
 require ("gui/neovide")
 require ("gui/nvy")
+
+vim.o.guifont = "berkeley mono code:h20"
 
 ------------
 
@@ -338,9 +340,7 @@ vim.api.nvim_create_autocmd ("BufWritePre", {
 
 -- Autocommands end
 
-local function use_yui ()
-    vim.g.yui_comments = "fade"
-    vim.cmd ("colorscheme yui")
+if vim.g.gui then
+    o.background = "light"
+    vim.cmd ("colorscheme macvim")
 end
-
--- use_yui ()
