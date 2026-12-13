@@ -238,12 +238,38 @@ local function setupOil()
     } )
 end
 
-local function setupFlit()
-    require( "flit" ).setup( {} )
-end
+-- local function setupFind()
+--     local function ft( kwargs )
+--         require( "leap" ).leap( vim.tbl_deep_extend( "keep", kwargs, {
+--             inputlen = 1,
+--             inclusive = true,
+--             opts = {
+--                 labels = "",
+--                 safe_labels = vim.fn.mode( 1 ):match( "no?" ) and "" or nil,
+--             },
+--         } ) )
+--     end
+--
+--     local clever = require( "leap.user" ).with_traversal_keys
+--     local clever_f, clever_t = clever( "f", "F" ), clever( "t", "T" )
+--
+--     vim.keymap.set( { "n", "x", "o" }, "f", function()
+--         ft( { opts = clever_f } )
+--     end )
+--     vim.keymap.set( { "n", "x", "o" }, "F", function()
+--         ft( { backward = true, opts = clever_f } )
+--     end )
+--     vim.keymap.set( { "n", "x", "o" }, "t", function()
+--         ft( { offset = -1, opts = clever_t } )
+--     end )
+--     vim.keymap.set( { "n", "x", "o" }, "T", function()
+--         ft( { backward = true, offset = 1, opts = clever_t } )
+--     end )
+-- end
 
 local function setupLeap()
-    require( "leap" ).set_default_mappings()
+    -- require( "leap" ).add_default_mappings()
+    -- require( "leap" ).opts.vim_opts['go.ignorecase'] = false
 end
 
 local function setupConform()
@@ -304,8 +330,8 @@ local function setupPlugins()
     -- setup_lsp ()
     setupGitsigns   ()
     setupOil        ()
-    setupFlit       ()
-    setupLeap       ()
+    -- setupFind       ()
+    -- setupLeap       ()
     setupConform    ()
     -- setup_blink_cmp ()
 end

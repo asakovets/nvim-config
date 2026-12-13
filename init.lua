@@ -86,8 +86,7 @@ require ("lazy").setup ({
         },
         "stevearc/oil.nvim",
         "stevearc/conform.nvim",
-        "ggandor/leap.nvim",
-        "ggandor/flit.nvim",
+        { "ggandor/leap.nvim", url = "https://codeberg.org/andyg/leap.nvim" },
 
         -- { "saghen/blink.cmp", version = "1.*" },
     },
